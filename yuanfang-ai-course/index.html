@@ -1,40 +1,42 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="圆方AI云校AI短视频实战课：脚本、AI工具、拍摄剪辑、账号运营，一人成团，完成真实作品。">
   <meta name="theme-color" content="#6c4de6">
-  <meta name="description" content="圆方AI云校AI短视频实战课：选择你的玩家角色，转动3D创作基地，抽取选题灵感，点亮AI出片技能。14天陪跑，10人小班。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' fill='%23ffe14a' stroke='%2317142b' stroke-width='6'/%3E%3Cpath d='M13 18h38v10H25v18H13zm17 14h21v14H30z' fill='%236c4de6'/%3E%3C/svg%3E">
   <title>一人成团！AI短视频实战课 · 圆方AI云校</title>
-  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <header class="topbar">
-    <nav class="nav shell" aria-label="页面导航">
-      <a class="brand" href="#top"><span class="brand-mark">✦</span><span class="brand-copy"><strong>圆方AI云校</strong><small>YUANFANG AI SCHOOL</small></span></a>
-      <div class="nav-links"><a href="#player"><span>选择角色</span></a><a href="#generator"><span>灵感游戏</span></a><a href="#skills"><span>技能树</span></a><a href="#levels"><span>课程关卡</span></a></div>
-      <a class="btn btn-yellow nav-start" href="#enroll"><span>START ▶</span></a>
+    <nav class="nav shell" aria-label="主导航">
+      <a class="brand" href="#top"><span class="brand-mark">方</span><span class="brand-copy"><strong>圆方 AI 云校</strong><small>YUANFANG AI ACADEMY</small></span></a>
+      <div class="nav-links"><a href="#roles">玩家角色</a><a href="#arcade">灵感游戏</a><a href="#levels">课程关卡</a><a href="#gear">装备清单</a><a href="#faq">FAQ</a></div>
+      <a class="btn btn-yellow nav-start" href="#signup">立即入局 ↗</a>
     </nav>
   </header>
-
   <main id="top">
     <section class="hero">
       <div class="hero-grid shell">
         <div class="hero-copy">
-          <div class="hero-tag"><span>●</span><span>圆方AI云校 · AI短视频实战课</span></div>
-          <h1><span>一人成团！</span><span class="game-title">AI创作开局</span></h1>
-          <p class="hero-sub">把<strong>选题、脚本、画面、配音和剪辑</strong>变成你的五张技能卡。不用等团队，这一局，从自己的第一条作品开始。</p>
-          <div class="hero-chips"><span>14 天陪跑</span><span>10 人小班</span><span>6 条作品</span><span>1 个月回放</span></div>
-          <div class="hero-actions"><a class="btn btn-yellow" href="#player"><span>选择玩家角色</span><span>▶</span></a><a class="btn" href="#generator"><span>先玩灵感游戏</span></a></div>
-          <p class="hero-fine">12 月中下旬开局 · 线上线下同步 · 无需创作基础</p>
+          <span class="hero-tag">NEW GAME · AI 短视频实战课</span>
+          <h1><span>一个人，</span><span class="game-title">也能成团。</span></h1>
+          <p class="hero-sub">把脚本、AI 工具、拍摄剪辑和账号运营装进你的技能树。<strong>10 人小班 · 两天线下实战</strong>，让一个人的创作，也有一支队伍的战斗力。</p>
+          <div class="hero-chips"><span>01 解锁 AI 工具</span><span>02 完成真实作品</span><span>03 建立创作系统</span></div>
+          <div class="hero-actions"><a class="btn btn-yellow" href="#signup">开始游戏 <span>→</span></a><a class="btn btn-cyan" href="#arcade">先抽一条灵感</a></div>
+          <p class="hero-fine">NO PRIOR EXPERIENCE REQUIRED · 真实小班 · 线下共创</p>
         </div>
         <div class="world-wrap">
           <div class="world-stage" id="worldStage">
             <canvas id="world" aria-label="可拖动旋转的3D AI创作基地"></canvas>
             <div class="world-fallback">AI 创作基地<br>DRAG & PLAY</div>
-            <div class="world-hud"><span class="hud-chip"><i class="hud-light"></i><span>CREATOR BASE · ONLINE</span></span><span class="hud-chip"><span id="hudRole">PLAYER · IP</span></span></span>
+            <div class="world-hud"><span class="hud-chip"><i class="hud-light"></i><span>CREATOR BASE · ONLINE</span></span><span class="hud-chip"><span id="hudRole">PLAYER · IP</span></span></div>
             <div class="world-score">ENERGY <span id="energy">000</span></div>
             <div class="world-tip">拖动旋转基地 · 点击下方切换阵营</div>
             <div class="world-views" role="group" aria-label="切换3D基地阵营"><button class="view-btn" data-view="ip" aria-pressed="true">个人 IP</button><button class="view-btn" data-view="commerce" aria-pressed="false">电商带货</button><button class="view-btn" data-view="creator" aria-pressed="false">专业创作者</button></div>
@@ -43,47 +45,54 @@
       </div>
     </section>
 
-    <div class="tape" aria-hidden="true"><div class="tape-track"><div class="tape-set"><span>PLAYER WANTED</span><i></i><span>一人成团</span><i></i><span>SCRIPT TO VIDEO</span><i></i><span>6 条原创作品</span><i></i><span>BUILD YOUR AI TEAM</span><i></i><span>READY PLAYER YOU</span><i></i></div><div class="tape-set"><span>PLAYER WANTED</span><i></i><span>一人成团</span><i></i><span>SCRIPT TO VIDEO</span><i></i><span>6 条原创作品</span><i></i><span>BUILD YOUR AI TEAM</span><i></i><span>READY PLAYER YOU</span><i></i></div></div></div>
+    <div class="tape" aria-hidden="true"><div class="tape-track"><div class="tape-set"><span>SCRIPT 脚本</span><i></i><span>AI TOOLS 智能工具</span><i></i><span>SHOOT 拍摄</span><i></i><span>EDIT 剪辑</span><i></i><span>OPERATE 运营</span><i></i></div><div class="tape-set"><span>SCRIPT 脚本</span><i></i><span>AI TOOLS 智能工具</span><i></i><span>SHOOT 拍摄</span><i></i><span>EDIT 剪辑</span><i></i><span>OPERATE 运营</span><i></i></div></div></div>
 
-    <section class="section player-section" id="player">
+    <section class="section player-section" id="roles">
       <div class="shell">
-        <div class="section-head reveal"><div><span class="kicker">MISSION 01 · SELECT PLAYER</span><h2 class="section-title">选择你的<span style="color:var(--purple)">玩家角色</span></h2></div><p class="section-lead"><span>不同角色，不同主线任务。</span><span>选择后，3D 基地和灵感游戏机会一起切换。</span></p></div>
-        <div class="player-status reveal"><span class="status-dot"></span><span>CURRENT PLAYER：</span><b id="currentRole">个人 IP 新手</b><span>·</span><span id="roleMission">主线任务：从 0 开起自己的账号</span></div>
-        <div class="role-grid" style="margin-top:20px">
-          <button class="role-card reveal" data-role="ip" aria-pressed="true"><span class="role-art"><span class="role-prop">NO FACE? OK!</span><span class="pixel-avatar"><i class="avatar-head"></i><i class="avatar-body"></i><i class="avatar-arm"></i><i class="avatar-arm r"></i></span></span><span class="role-info"><span class="role-level">PLAYER 01 · IP BUILDER</span><h3>个人 IP 新手</h3><p>不知道拍什么、不敢露脸、一个人没团队，也能从第一条内容开始。</p><span class="role-skill"><span>初始装备：大白话灵感</span><b>难度 ★★☆</b></span></span></button>
-          <button class="role-card reveal" data-role="commerce" aria-pressed="false"><span class="role-art"><span class="role-prop">SELL WITH VIDEO</span><span class="pixel-avatar"><i class="avatar-head"></i><i class="avatar-body"></i><i class="avatar-arm"></i><i class="avatar-arm r"></i></span></span><span class="role-info"><span class="role-level">PLAYER 02 · SHOP KEEPER</span><h3>电商与实体商家</h3><p>把产品卖点变成视频，让货品自己开口，减少对长期外包拍摄的依赖。</p><span class="role-skill"><span>初始装备：真实好货</span><b>难度 ★★☆</b></span></span></button>
-          <button class="role-card reveal" data-role="creator" aria-pressed="false"><span class="role-art"><span class="role-prop">SKILL × AI</span><span class="pixel-avatar"><i class="avatar-head"></i><i class="avatar-body"></i><i class="avatar-arm"></i><i class="avatar-arm r"></i></span></span><span class="role-info"><span class="role-level">PLAYER 03 · PRO CREATOR</span><h3>设计师与创作者</h3><p>把 AI 接进专业工作流，减少重复劳动，让作品与审美被更多人看见。</p><span class="role-skill"><span>初始装备：专业审美</span><b>难度 ★☆☆</b></span></span></button>
+        <div class="section-head reveal"><div><span class="kicker">CHOOSE YOUR PLAYER</span><h2 class="section-title">你，就是下一位主角。</h2></div><p class="section-lead">不是来听课的观众，而是带着目标入场的创作者。选择你的角色，系统会同步切换灵感题组。</p></div>
+        <div class="player-status reveal"><i class="status-dot"></i><span>当前角色：<b id="currentRole">个人 IP 新手</b></span><span>／</span><span id="roleMission">主线任务：从 0 开起自己的账号</span></div>
+        <div class="role-grid" style="margin-top:25px">
+          <button class="role-card reveal" data-role="ip" aria-pressed="true">
+            <span class="role-art"><span class="pixel-avatar"><i class="avatar-head"></i><i class="avatar-body"></i><i class="avatar-arm"></i><i class="avatar-arm r"></i></span><span class="role-prop">NEW PLAYER</span></span>
+            <span class="role-info"><span class="role-level">PLAYER 01 · IP BUILDER</span><h3>个人 IP 新手</h3><p>想做自己的账号，用短视频表达专业、经验与个人风格。</p><span class="role-skill"><span>主线装备：定位 · 口播 · 账号搭建</span><b>LV.01 →</b></span></span>
+          </button>
+          <button class="role-card reveal" data-role="commerce" aria-pressed="false">
+            <span class="role-art"><span class="pixel-avatar"><i class="avatar-head"></i><i class="avatar-body"></i><i class="avatar-arm"></i><i class="avatar-arm r"></i></span><span class="role-prop">SHOP MODE</span></span>
+            <span class="role-info"><span class="role-level">PLAYER 02 · COMMERCE</span><h3>电商与实体商家</h3><p>想把商品、门店与真实使用场景，变成看得懂的短视频内容。</p><span class="role-skill"><span>主线装备：卖点 · 场景 · 商品表达</span><b>LV.01 →</b></span></span>
+          </button>
+          <button class="role-card reveal" data-role="creator" aria-pressed="false">
+            <span class="role-art"><span class="pixel-avatar"><i class="avatar-head"></i><i class="avatar-body"></i><i class="avatar-arm"></i><i class="avatar-arm r"></i></span><span class="role-prop">PRO SKILL</span></span>
+            <span class="role-info"><span class="role-level">PLAYER 03 · CREATOR</span><h3>设计师与创作者</h3><p>让 AI 接手重复劳动，把审美、经验和专业能力放大成内容资产。</p><span class="role-skill"><span>主线装备：视觉 · 流程 · 效率升级</span><b>LV.01 →</b></span></span>
+          </button>
+        </div>
+        <div class="achievements reveal">
+          <div class="achievement-grid">
+            <div class="achievement-card"><span class="achievement-icon">▶</span><span class="achievement-copy"><b>真作品</b><span>从策划到成片的完整实战</span></span></div>
+            <div class="achievement-card"><span class="achievement-icon">◆</span><span class="achievement-copy"><b>10 人</b><span>线下小班 · 集中共创</span></span></div>
+            <div class="achievement-card"><span class="achievement-icon">✦</span><span class="achievement-copy"><b>2 天</b><span>课程集中交付</span></span></div>
+            <div class="achievement-card"><span class="achievement-icon">∞</span><span class="achievement-copy"><b>30 天</b><span>课后实战陪跑</span></span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="achievements">
-      <div class="shell achievement-grid reveal">
-        <article class="achievement-card"><span class="achievement-icon">♛</span><span class="achievement-copy"><b>1 个账号</b><span>成就：从 0 开局</span></span></article>
-        <article class="achievement-card"><span class="achievement-icon">▶</span><span class="achievement-copy"><b>6 条作品</b><span>成就：原创连击</span></span></article>
-        <article class="achievement-card"><span class="achievement-icon">▦</span><span class="achievement-copy"><b>1 套选题库</b><span>成就：灵感背包</span></span></article>
-        <article class="achievement-card"><span class="achievement-icon">+30</span><span class="achievement-copy"><b>30 天陪跑</b><span>前 6 名报名奖励</span></span></article>
-      </div>
-    </section>
-
-    <section class="section arcade-section" id="generator">
+    <section class="section arcade-section" id="arcade">
       <div class="shell">
-        <div class="section-head reveal"><div><span class="kicker" style="color:var(--cyan)">PLAY 01 · IDEA GENERATOR</span><h2 class="section-title">不知道拍什么？<br><span style="color:var(--yellow)">抽一条今日灵感</span></h2></div><p class="section-lead"><span>按下红色按钮，组合题材、开场钩子和表现形式。</span><span>每次抽取，都是一条可以马上开拍的内容起点。</span></p></div>
+        <div class="section-head reveal"><div><span class="kicker">IDEA SLOT MACHINE</span><h2 class="section-title">没灵感？抽一发。</h2></div><p class="section-lead">把选题、开场和表现形式装进灵感游戏机。<span>摇到的不是作业，是你下一条视频的起点。</span></p></div>
         <div class="machine reveal">
           <div class="machine-screen">
-            <div class="screen-top"><span class="screen-title"><i class="screen-light"></i><span>IDEA SLOT MACHINE · V1.0</span></span><span class="screen-coin">1 PLAY = FREE</span></div>
-            <div class="screen-inner" id="screenInner">
-              <div class="reel-row"><span class="reel-label">01 / 今日题材</span><span class="reel-value" id="reelTopic">我的专业如何变成内容</span></div>
-              <div class="reel-row"><span class="reel-label">02 / 开场钩子</span><span class="reel-value" id="reelHook">别急着买设备，先完成这一条</span></div>
-              <div class="reel-row"><span class="reel-label">03 / 表现形式</span><span class="reel-value" id="reelFormat">屏幕录制 + 配音</span></div>
+            <div class="screen-top"><span class="screen-title"><i class="screen-light"></i>CREATIVE SLOT · <span id="deckRole">个人 IP 新手</span></span><span class="screen-coin">FREE PLAY</span></div>
+            <div class="screen-inner" id="screenInner" aria-live="polite">
+              <div class="reel-row"><span class="reel-label">01 / TODAY'S TOPIC · 今日选题</span><strong class="reel-value" id="reelTopic">下班后的一人创作实验</strong></div>
+              <div class="reel-row"><span class="reel-label">02 / OPENING HOOK · 开场钩子</span><strong class="reel-value" id="reelHook">如果你也一直想做账号，却迟迟没开始…</strong></div>
+              <div class="reel-row"><span class="reel-label">03 / FORMAT · 表现形式</span><strong class="reel-value" id="reelFormat">AI 数字人口播</strong></div>
             </div>
           </div>
           <div class="machine-controls">
-            <h3>灵感补给站</h3><p>系统已经装入当前角色的专属题组。按下按钮，看看今天能抽到什么。</p>
-            <div class="control-role"><span>当前卡池</span><b id="deckRole">个人 IP 新手</b></div>
-            <div class="spin-wrap"><button class="spin-btn" id="spinBtn"><span>抽取</span><small>PRESS!</small></button></div>
-            <button class="btn copy-btn" id="copyIdea"><span>复制这条灵感</span><span>⧉</span></button>
-            <p class="machine-note">* 互动题组为本地预设模板，不调用在线 AI，也不收集输入内容。</p>
+            <h3>你的下一条视频，<br>从这里开机。</h3><p>根据当前角色自动换题组。每次抽取都会重新组合三个创作参数。</p>
+            <div class="control-role"><span>当前能量</span><b>ENERGY <span id="skillEnergy">000</span></b></div>
+            <div class="spin-wrap"><button class="spin-btn" id="spinBtn"><span>抽！</span><small>PRESS TO PLAY</small></button></div>
+            <button class="btn copy-btn" id="copyIdea">复制这条创作卡</button><p class="machine-note">* 灵感仅作创意启发，请结合真实业务与个人风格二次创作。</p>
           </div>
         </div>
       </div>
@@ -91,60 +100,75 @@
 
     <section class="section" id="skills">
       <div class="shell">
-        <div class="section-head reveal"><div><span class="kicker">PLAY 02 · SKILL TREE</span><h2 class="section-title">点亮你的<span style="color:var(--purple)">AI 出片技能</span></h2></div><p class="section-lead"><span>依次点击五张技能卡，跑通一条短视频生产线。</span><span>全部点亮，即可解锁“一人成团”成就。</span></p></div>
+        <div class="section-head reveal"><div><span class="kicker">SKILL TREE</span><h2 class="section-title">点亮你的创作技能树。</h2></div><p class="section-lead">不是零散地学几个软件，而是把五个关键节点串成一条能反复使用的内容生产线。</p></div>
         <div class="skill-board reveal">
-          <div class="skill-top"><h3>内容生产线 · <span id="skillCount">0</span>/5 已点亮</h3><span class="xp-readout">ENERGY <span id="skillEnergy">000</span></span></div>
-          <div class="progress-track" aria-label="技能点亮进度"><div class="progress-fill" id="skillProgress"></div></div>
-          <div class="pipeline" id="pipeline">
-            <button class="skill-node" data-skill="剧本" aria-pressed="false"><span class="node-box">✎</span><span class="node-name">选题剧本</span><span class="node-state">LOCKED · 点击点亮</span></button>
-            <button class="skill-node" data-skill="分镜" aria-pressed="false"><span class="node-box">▦</span><span class="node-name">画面分镜</span><span class="node-state">LOCKED · 点击点亮</span></button>
-            <button class="skill-node" data-skill="画面" aria-pressed="false"><span class="node-box">✦</span><span class="node-name">AI 画面</span><span class="node-state">LOCKED · 点击点亮</span></button>
-            <button class="skill-node" data-skill="配音" aria-pressed="false"><span class="node-box">♫</span><span class="node-name">声音配音</span><span class="node-state">LOCKED · 点击点亮</span></button>
-            <button class="skill-node" data-skill="剪辑" aria-pressed="false"><span class="node-box">▶</span><span class="node-name">剪辑成片</span><span class="node-state">LOCKED · 点击点亮</span></button>
+          <div class="skill-top"><h3>一人成团 · 能力解锁进度</h3><span class="xp-readout"><span id="skillCount">0</span> / 5 UNLOCKED</span></div>
+          <div class="progress-track"><div class="progress-fill" id="skillProgress"></div></div>
+          <div class="pipeline">
+            <button class="skill-node" data-skill="脚本" aria-pressed="false"><span class="node-box">✎</span><span class="node-name">内容策划</span><span class="node-state">LOCKED · 点击点亮</span></button>
+            <button class="skill-node" data-skill="AI" aria-pressed="false"><span class="node-box">✦</span><span class="node-name">AI 工具</span><span class="node-state">LOCKED · 点击点亮</span></button>
+            <button class="skill-node" data-skill="拍摄" aria-pressed="false"><span class="node-box">▣</span><span class="node-name">拍摄表达</span><span class="node-state">LOCKED · 点击点亮</span></button>
+            <button class="skill-node" data-skill="剪辑" aria-pressed="false"><span class="node-box">◈</span><span class="node-name">剪辑合成</span><span class="node-state">LOCKED · 点击点亮</span></button>
+            <button class="skill-node" data-skill="运营" aria-pressed="false"><span class="node-box">↗</span><span class="node-name">账号运营</span><span class="node-state">LOCKED · 点击点亮</span></button>
           </div>
-          <div class="skill-unlock" id="skillUnlock" hidden><span>🏆</span><span>成就解锁：一人也能跑完内容生产线！</span></div>
-          <button class="skill-reset" id="skillReset">重置技能树，再玩一次</button>
+          <div class="skill-unlock" id="skillUnlock" hidden>🏆 成就解锁：一人成团！你已点亮完整创作流程。</div>
+          <button class="skill-reset" id="skillReset">重置技能树</button>
         </div>
       </div>
     </section>
 
     <section class="section level-section" id="levels">
       <div class="shell">
-        <div class="section-head reveal"><div><span class="kicker">MISSION MAP · 4 LEVELS</span><h2 class="section-title">14 天，闯过<span style="color:var(--purple)">四个关卡</span></h2></div><p class="section-lead"><span>不是只学一个工具，而是把定位、制作和发布串成完整路径。</span><span>点击每关底部，查看通关任务。</span></p></div>
+        <div class="section-head reveal"><div><span class="kicker">COURSE LEVELS</span><h2 class="section-title">两天，四道关卡。</h2></div><p class="section-lead">从“我该怎么开始”到“我能独立完成”，每关都有明确任务。点击卡片可展开闯关说明。</p></div>
         <div class="level-grid">
-          <article class="level-card reveal"><div class="level-no"><b>LEVEL 01</b><span class="level-badge">1</span></div><h3>IP 创意<br>定位关</h3><p>定位、人设、内容方向与爆款选题，先弄清楚“为谁做、说什么”。</p><div class="level-detail" id="levelDetail1" hidden>通关任务：确定一个内容方向，搭建自己的账号定位，并建立第一批可复用选题。</div><button class="level-toggle" data-level="1" aria-expanded="false" aria-controls="levelDetail1"><span>查看通关任务</span><span>＋</span></button></article>
-          <article class="level-card reveal"><div class="level-no"><b>LEVEL 02</b><span class="level-badge">2</span></div><h3>AI 出片<br>流程关</h3><p>剧本、分镜、画面、配音到成片，理解每个环节如何衔接。</p><div class="level-detail" id="levelDetail2" hidden>通关任务：完整走通 AI 制作流程，把一句大白话灵感变成一条可播放的视频。</div><button class="level-toggle" data-level="2" aria-expanded="false" aria-controls="levelDetail2"><span>查看通关任务</span><span>＋</span></button></article>
-          <article class="level-card reveal"><div class="level-no"><b>LEVEL 03</b><span class="level-badge">3</span></div><h3>爆款剪辑<br>表达关</h3><p>前 3 秒钩子、节奏与封面，让内容更看得懂、愿意看。</p><div class="level-detail" id="levelDetail3" hidden>通关任务：优化开头、剪辑节奏与封面表达，把专业内容翻译成观众能理解的画面。</div><button class="level-toggle" data-level="3" aria-expanded="false" aria-controls="levelDetail3"><span>查看通关任务</span><span>＋</span></button></article>
-          <article class="level-card reveal"><div class="level-no"><b>LEVEL 04</b><span class="level-badge">4</span></div><h3>抖音起号<br>发布关</h3><p>冷启动发布策略与流量逻辑，建立持续复盘的内容习惯。</p><div class="level-detail" id="levelDetail4" hidden>通关任务：完成作品发布与复盘，理解数据反馈，但不承诺具体播放量、涨粉或收益。</div><button class="level-toggle" data-level="4" aria-expanded="false" aria-controls="levelDetail4"><span>查看通关任务</span><span>＋</span></button></article>
+          <article class="level-card reveal"><div class="level-no"><b>LEVEL 01</b><span class="level-badge">策</span></div><h3>内容策划<br>与账号定位</h3><p>找到自己的表达方向，把零散想法整理成可拍的选题。</p><div class="level-detail" id="levelDetail1" hidden>任务：梳理账号方向、内容定位与选题逻辑，建立你的第一条创作主线。</div><button class="level-toggle" data-level="1" aria-expanded="false"><span>展开任务简报</span><span>＋</span></button></article>
+          <article class="level-card reveal"><div class="level-no"><b>LEVEL 02</b><span class="level-badge">AI</span></div><h3>AI 工具<br>协同创作</h3><p>让 AI 参与脚本、画面与素材处理，减少重复劳动。</p><div class="level-detail" id="levelDetail2" hidden>任务：认识并组合使用课程涉及的 AI 工具，把工具放进真实创作流程。</div><button class="level-toggle" data-level="2" aria-expanded="false"><span>展开任务简报</span><span>＋</span></button></article>
+          <article class="level-card reveal"><div class="level-no"><b>LEVEL 03</b><span class="level-badge">拍</span></div><h3>拍摄剪辑<br>完成作品</h3><p>把脚本变成画面，把素材剪成节奏清楚的完整视频。</p><div class="level-detail" id="levelDetail3" hidden>任务：围绕真实选题进行拍摄与剪辑练习，完成作品的核心制作环节。</div><button class="level-toggle" data-level="3" aria-expanded="false"><span>展开任务简报</span><span>＋</span></button></article>
+          <article class="level-card reveal"><div class="level-no"><b>LEVEL 04</b><span class="level-badge">营</span></div><h3>账号运营<br>持续迭代</h3><p>理解发布与复盘逻辑，建立能持续更新的内容习惯。</p><div class="level-detail" id="levelDetail4" hidden>任务：了解账号运营与内容复盘思路，为后续 30 天实战陪跑建立行动计划。</div><button class="level-toggle" data-level="4" aria-expanded="false"><span>展开任务简报</span><span>＋</span></button></article>
         </div>
       </div>
     </section>
 
     <section class="section" id="gear">
       <div class="shell">
-        <div class="section-head reveal"><div><span class="kicker">SUPPLY PACK · GAME RULES</span><h2 class="section-title">你的陪跑<span style="color:var(--purple)">装备包</span></h2></div><p class="section-lead"><span>集中实战，也给忙碌玩家留出补看与练习空间。</span></p></div>
-        <div class="gear-grid reveal"><article class="gear-card"><span class="gear-icon">14</span><span class="gear-copy"><b>14 天实战陪跑</b><span>线上线下同步，重视真实操作与现场反馈。</span></span></article><article class="gear-card"><span class="gear-icon">↻</span><span class="gear-copy"><b>1 个月回放</b><span>不用每天到岗，关键内容可以按自己的节奏补看。</span></span></article><article class="gear-card"><span class="gear-icon">10</span><span class="gear-copy"><b>10 人小班</b><span>凑够人数开班，不够全额退；具体以协议为准。</span></span></article></div>
-        <div class="rules reveal"><div class="rule-side"><h3><i>✓</i><span>这一局会认真交付</span></h3><p>技能、工具与创作方法；围绕账号、6 条作品和选题库完成实操，带你走通短视频工作流。</p></div><div class="rule-side"><h3><i>!</i><span>这一局不作虚假承诺</span></h3><p>不承诺收益、涨粉、接单、卖爆或具体播放量。结果受内容、执行、行业和平台等多重因素影响。</p></div></div>
-      </div>
-    </section>
-
-    <section class="final-section" id="enroll">
-      <div class="shell">
-        <div class="final-card reveal">
-          <div class="final-copy"><span class="final-kicker">FINAL ROUND · READY?</span><h2>下一条作品，<br>就是你的<span>开局动画</span></h2><div class="price-line"><span class="price"><small>¥</small>99</span><span class="price-note">报名定金 · 锁定席位</span></div><span class="deposit">定金锁位 · 具体支付与退定规则以正式合同和报名说明为准</span><ul class="bonus-list"><li><i>✦</i><span>前 6 名报名：30 天社群陪跑</span></li><li><i>✦</i><span>前 6 名报名：1 次 1v1 账号诊断</span></li><li><i>✦</i><span>前 6 名报名：1 套可反复使用的选题库</span></li></ul><p class="final-fine">12 月中下旬开班 · 10 人小班凑够开班，不够全额退。最新安排以正式通知为准。</p></div>
-          <div class="signup-console"><div class="console-top"><strong>咨询传送门</strong><span>ONLINE</span></div><div class="qr-slot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NmQDbmnQKot7AEx9G2zcKjd7nrO" alt="微信咨询二维码，昵称 dequeue" width="710" height="710"><b>微信咨询 · dequeue</b><small>微信扫码，或长按二维码保存后识别</small></div><a class="form-slot" href="https://fcnsd2ehmm4y.feishu.cn/share/base/shrcnePzB5A50oV3U6TpJE2h7Mc" target="_blank" rel="noopener noreferrer"><span>打开飞书咨询 / 报名</span><span>↗</span></a><small class="console-fine">仅需填写称呼和联系方式；身份与问题选填。<br>提交内容仅用于课程咨询，不会在公开页面展示。</small></div>
+        <div class="section-head reveal"><div><span class="kicker">EQUIPMENT PACK</span><h2 class="section-title">入局，就带上这些装备。</h2></div><p class="section-lead">以正式课程交付清单为准；宣传页不虚构课时、工具授权、导师头衔或结果承诺。</p></div>
+        <div class="gear-grid reveal">
+          <div class="gear-card"><span class="gear-icon">▤</span><span class="gear-copy"><b>两天线下小班</b><span>十人制集中学习，围绕真实创作任务推进。</span></span></div>
+          <div class="gear-card"><span class="gear-icon">⌁</span><span class="gear-copy"><b>真实项目实战</b><span>从选题、脚本到拍摄剪辑，亲手走完创作流程。</span></span></div>
+          <div class="gear-card"><span class="gear-icon">∞</span><span class="gear-copy"><b>30 天实战陪跑</b><span>课后继续实践与复盘，让学习不止停留在课堂。</span></span></div>
+        </div>
+        <div class="rules reveal">
+          <div class="rule-side"><h3><i>!</i>小班满员怎么办？</h3><p>定金可全额退，也可锁定下期优先席位，不用担心计划被打乱。</p></div>
+          <div class="rule-side"><h3><i>!</i>临时无法参加？</h3><p>开课前 24 小时可全额退定金。具体安排以报名确认信息为准。</p></div>
         </div>
       </div>
     </section>
 
-    <section class="section faq-section" id="faq"><div class="shell"><div class="section-head reveal"><div><span class="kicker">HELP · FAQ</span><h2 class="section-title">开局前的疑问</h2></div></div><div class="faq-list reveal"><details><summary><span>零基础、不会剪辑，也能参加吗？</span><span class="faq-plus">+</span></summary><div class="faq-answer">可以从基础流程开始学。课程覆盖选题、脚本、工具操作与剪辑思路，但需要你参与实操并完成练习。</div></details><details><summary><span>99 元定金用来做什么？</span><span class="faq-plus">+</span></summary><div class="faq-answer">99 元用于定金锁位，具体支付与退定规则以正式合同和报名说明为准。</div></details><details><summary><span>工作忙，14 天必须每天到线下吗？</span><span class="faq-plus">+</span></summary><div class="faq-answer">不需要每天到岗。课程线上线下同步，可结合直播与回放学习，回放保留 1 个月。</div></details><details><summary><span>学完能保证涨粉、接单或赚钱吗？</span><span class="faq-plus">+</span></summary><div class="faq-answer">不能。课程交付技能、工具和方法，不承诺收益、涨粉、接单或具体播放量。</div></details></div></div></section>
+    <section class="final-section" id="signup">
+      <div class="shell"><div class="final-card reveal">
+        <div class="final-copy"><span class="final-kicker">READY TO START?</span><h2>你的创作副本，<br><span>现在开局。</span></h2>
+          <div class="price-line"><span class="price"><small>¥</small>99</span><span class="price-note">报名定金 · 锁定学习席位<br>完整课程费用请咨询老师</span></div><span class="deposit">99 元定金锁位 · 满员可退或转下期</span>
+          <ul class="bonus-list"><li><i>✓</i>10 人小班，两天线下集中交付</li><li><i>✓</i>课程实战与 30 天陪跑衔接</li><li><i>✓</i>开课前 24 小时可申请全额退定金</li></ul><p class="final-fine">课程时间、地点、工具使用与具体交付以正式报名通知为准。不承诺收益、涨粉或播放量结果。</p>
+        </div>
+        <div class="signup-console"><div class="console-top"><strong>入局方式</strong><span>ONLINE</span></div>
+          <div class="qr-slot"><img src="wechat-consult.png" alt="课程咨询微信二维码"><b>微信咨询 · dequeue</b><small>保存或长按二维码，添加老师咨询</small></div>
+          <a class="form-slot" href="https://fcnsd2ehmm4y.feishu.cn/share/base/shrcnePzB5A50oV3U6TpJE2h7Mc" target="_blank" rel="noopener">填写咨询表，等老师联系 ↗</a><span class="console-fine">公开表单不收集支付密码、短信验证码等敏感信息。支付与退定请以老师确认信息为准。</span>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="section faq-section" id="faq"><div class="shell"><div class="section-head reveal"><div><span class="kicker">HELP CENTER</span><h2 class="section-title">开局前，再看一眼。</h2></div></div><div class="faq-list reveal">
+      <details><summary>课程价格是多少？<span class="faq-plus">+</span></summary><div class="faq-answer">公开宣传页仅展示99元报名定金，用于锁定学习席位。完整课程费用及后续支付安排，请添加微信 dequeue 或填写咨询表，由老师结合当期开班信息说明。</div></details>
+      <details><summary>零基础可以参加吗？<span class="faq-plus">+</span></summary><div class="faq-answer">课程围绕内容策划、AI 工具、拍摄剪辑与账号运营展开。是否适合你的基础与目标，建议先通过咨询表或微信与老师确认。</div></details>
+      <details><summary>什么时候、在哪里上课？<span class="faq-plus">+</span></summary><div class="faq-answer">课程采用十人小班、两天线下集中交付形式。具体开班日期、城市与地点以老师发布的当期正式通知为准。</div></details>
+      <details><summary>99 元定金可以退吗？<span class="faq-plus">+</span></summary><div class="faq-answer">小班满员时，可选择全额退定金或锁定下期优先席位；开课前 24 小时可申请全额退定金。具体以报名确认信息为准。</div></details>
+      <details><summary>线上报名链接就是付款链接吗？<span class="faq-plus">+</span></summary><div class="faq-answer">不是。本页的飞书表单仅用于咨询登记，不代替支付，也不收集支付密码、短信验证码等敏感信息。</div></details>
+    </div></div></section>
   </main>
-
-  <footer class="footer"><div class="footer-inner shell"><div class="footer-logo"><i></i><span>圆方AI云校 · AI短视频实战课</span></div><p>让 AI 成为你的创作搭档。<br>页面信息依据课程资料整理，最新安排以正式通知为准。</p></div></footer>
-  <div class="mobile-dock"><span class="dock-copy"><b>先咨询，再决定</b><span>两个必填项 · 无需登录</span></span><a class="btn btn-yellow" href="https://fcnsd2ehmm4y.feishu.cn/share/base/shrcnePzB5A50oV3U6TpJE2h7Mc" target="_blank" rel="noopener noreferrer"><span>立即咨询 ↗</span></a></div>
+  <footer class="footer"><div class="footer-inner shell"><div class="footer-logo"><i></i><span>圆方 AI 云校 · AI 短视频实战课</span></div><p>一人成团，把想法做成作品。<br>© 2026 YUANFANG AI ACADEMY</p></div></footer>
+  <div class="mobile-dock"><div class="dock-copy"><b>99 元定金锁位</b><span>十人小班 · 两天线下实战</span></div><a class="btn btn-yellow" href="#signup">立即入局 →</a></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div><div class="fx" id="fx" aria-hidden="true"></div>
-
-  <script src="https://fastly.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
-  <script src="./app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
